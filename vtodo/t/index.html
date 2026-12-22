@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Mở trong VTodo</title>
+<title>Mở trong Taskmailer</title>
 <!--
-  Fallback for VTodo email links (D4.14, D4.16). Normally iOS opens the app straight from the
+  Fallback for Taskmailer email links (D4.14, D4.16; app name D4.22). Served from onebuffer.com and,
+  for emails sent before 2026-12-22, caophuocthanh.github.io. Normally iOS opens the app straight from the
   https link (Universal Link) and this page never loads. When it does load (e.g. Gmail's in-app
   browser), it hands the task over to the app with vtodo:// — allowed from a web page, unlike
   inside Gmail's email view.
@@ -33,26 +34,26 @@
 </head>
 <body>
 <main>
-  <p class="brand">VTODO</p>
-  <h1 id="title">Mở task trong VTodo</h1>
-  <p id="lead">Bấm nút bên dưới để mở task trong app VTodo.</p>
-  <a id="open" class="button" href="vtodo://inbox">Mở trong VTodo</a>
-  <a id="store" class="secondary" href="https://apps.apple.com/app/vtodo">Chưa có VTodo? Tải trên App Store</a>
-  <p id="hint" class="hint">Không mở được? Mở app VTodo — task nằm trong Inbox.</p>
-  <p id="invalid" class="hint" hidden>Link này không hợp lệ. Mở app VTodo — task nằm trong Inbox.</p>
+  <p class="brand">TASKMAILER</p>
+  <h1 id="title">Mở task trong Taskmailer</h1>
+  <p id="lead">Bấm nút bên dưới để mở task trong app Taskmailer.</p>
+  <a id="open" class="button" href="vtodo://inbox">Mở trong Taskmailer</a>
+  <a id="store" class="secondary" href="https://apps.apple.com/app/id6816425172?pt=124200001&ct=task_link&mt=8">Chưa có Taskmailer? Tải miễn phí trên App Store</a>
+  <p id="hint" class="hint">Không mở được? Mở app Taskmailer — task nằm trong Hộp đến.</p>
+  <p id="invalid" class="hint" hidden>Link này không hợp lệ. Mở app Taskmailer — task nằm trong Hộp đến.</p>
 </main>
 <script>
 (function () {
   var en = !/^vi\b/i.test(navigator.language || "");
   if (en) {
     document.documentElement.lang = "en";
-    document.title = "Open in VTodo";
-    text("title", "Open the task in VTodo");
-    text("lead", "Tap the button below to open the task in the VTodo app.");
-    text("open", "Open in VTodo");
-    text("store", "Don't have VTodo? Get it on the App Store");
-    text("hint", "Didn't open? Open the VTodo app — the task is in Inbox.");
-    text("invalid", "This link isn't valid. Open the VTodo app — the task is in Inbox.");
+    document.title = "Open in Taskmailer";
+    text("title", "Open the task in Taskmailer");
+    text("lead", "Tap the button below to open the task in the Taskmailer app.");
+    text("open", "Open in Taskmailer");
+    text("store", "Don't have Taskmailer? Get it free on the App Store");
+    text("hint", "Didn't open? Open the Taskmailer app — the task is in Inbox.");
+    text("invalid", "This link isn't valid. Open the Taskmailer app — the task is in Inbox.");
   }
   function text(id, value) { document.getElementById(id).textContent = value; }
 
@@ -65,10 +66,10 @@
   // REPLY emails go to the organizer: their task lives in Sent, not Inbox.
   var tab = params.b === "sent" ? "sent" : "inbox";
   if (tab === "sent") {
-    text("hint", en ? "Didn't open? Open the VTodo app — this update is in Sent."
-                    : "Không mở được? Mở app VTodo — cập nhật này nằm trong Sent.");
-    text("invalid", en ? "This link isn't valid. Open the VTodo app — the task is in Sent."
-                       : "Link này không hợp lệ. Mở app VTodo — task nằm trong Sent.");
+    text("hint", en ? "Didn't open? Open the Taskmailer app — this update is in Sent."
+                    : "Không mở được? Mở app Taskmailer — cập nhật này nằm trong Đã gửi.");
+    text("invalid", en ? "This link isn't valid. Open the Taskmailer app — the task is in Sent."
+                       : "Link này không hợp lệ. Mở app Taskmailer — task nằm trong Đã gửi.");
   }
   var scheme = params.s === "vtodo-dev" ? "vtodo-dev" : "vtodo";   // only our two schemes (D4.3)
   var uid = null;
